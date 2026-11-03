@@ -83,6 +83,12 @@ h1, h2, h3, h4, h5, h6 {
 .contact .section-label {
   color: #e2bf68;
 }
+.contact-fee-note {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #dce5ea;
+}
 .rot-n2 {
   --r: -2deg;
 }

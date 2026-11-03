@@ -205,6 +205,11 @@ export default function App() {
           >
             Register Now
           </a>
+          <p className="contact-fee-note">
+            Day 1 free
+            <br />
+            ₹99 for the remaining days
+          </p>
           <div className="contact-grid">
             <div className="contact-item">
               <a href={EXTERNAL_LINKS.email}>
