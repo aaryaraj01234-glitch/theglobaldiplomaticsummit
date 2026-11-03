@@ -45,37 +45,6 @@ export default function App() {
       <main>
         <HeroSection />
 
-        <section className="register" id="register">
-          <div className="section-label">Registration Open</div>
-          <h2 className="section-title">
-            Take your seat
-            <br />
-            at the table.
-          </h2>
-          <p className="intro">
-            Pick your preferred committee before the official registration
-            announcement. Committee allocations are first-come, first-served,
-            subject to availability.
-          </p>
-          <div className="committees">
-            {COMMITTEES.map((committee) => (
-              <span key={committee}>{committee}</span>
-            ))}
-          </div>
-          <a
-            className="reg-btn"
-            href={EXTERNAL_LINKS.registrationForm}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Register Now →
-          </a>
-          <p className="reg-note">
-            Day 1 is free · ₹99 for the remaining days · 100% online on Google
-            Meet
-          </p>
-        </section>
-
         <section className="about" id="about">
           <div className="section-label">01 / The Summit</div>
           <h2 className="section-title">
@@ -197,6 +166,11 @@ export default function App() {
             Secure your place at the most prestigious Model United Nations
             conference. Limited delegate spots are available.
           </p>
+          <div className="committees">
+            {COMMITTEES.map((committee) => (
+              <span key={committee}>{committee}</span>
+            ))}
+          </div>
           <a
             className="button"
             href={EXTERNAL_LINKS.registrationForm}

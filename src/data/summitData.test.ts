@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  BROCHURE_PDF_URL,
   COMMITTEES,
   EXTERNAL_LINKS,
   FAQ_ITEMS,
@@ -56,19 +57,12 @@ describe('The Global Diplomatic Summit Data & Logic', () => {
     assert.ok(FAQ_ITEMS[3].answer.includes('₹99'));
   });
 
-  it('generates 12 valid brochure slides with non-empty data URIs', () => {
+  it('returns 12 brochure pages mapped to the rendered PDF page images', () => {
     const slides = getBrochureSlides();
     assert.equal(slides.length, 12);
-    assert.ok(
-      slides[0].imageSrc.startsWith('data:image/'),
-      'Page 1 should use the extracted brochure cover image'
-    );
-    for (let i = 1; i < slides.length; i++) {
-      assert.ok(
-        slides[i].imageSrc.startsWith('data:image/svg+xml;utf8,'),
-        `Page ${i + 1} should have a valid SVG data URI`
-      );
-    }
+    assert.equal(slides[0].imageSrc, '/assets/brochure/page-1.jpg');
+    assert.equal(slides[11].imageSrc, '/assets/brochure/page-12.jpg');
+    assert.ok(BROCHURE_PDF_URL.endsWith('.pdf'));
   });
 
   it('has valid external contact and registration links', () => {

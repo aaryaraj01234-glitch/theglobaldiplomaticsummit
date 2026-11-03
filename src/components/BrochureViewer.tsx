@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { getBrochureSlides } from '../data/summitData';
+import { BROCHURE_PDF_URL, getBrochureSlides } from '../data/summitData';
 
 interface BrochureViewerProps {
   isOpen: boolean;
@@ -32,8 +32,8 @@ export function BrochureViewer({ isOpen, onClose }: BrochureViewerProps) {
 
   const handleDownloadBrochure = () => {
     const link = document.createElement('a');
-    link.href = slides[0]?.imageSrc || '';
-    link.download = 'GDS_Brochure_Cover.jpg';
+    link.href = BROCHURE_PDF_URL;
+    link.download = 'GLOBAL_DIPLOMATIC_SUMMIT_BROCHURE.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -63,15 +63,15 @@ export function BrochureViewer({ isOpen, onClose }: BrochureViewerProps) {
       </div>
       <p className="bro-hint">Scroll to read · pinch to zoom</p>
       <div id="broPages" className="bro-pages">
-        {isOpen &&
-          slides.map((slide) => (
-            <img
-              key={slide.pageNumber}
-              src={slide.imageSrc}
-              alt={`Brochure page ${slide.pageNumber}`}
-              loading="lazy"
-            />
-          ))}
+        {slides.map((slide) => (
+          <img
+            key={slide.pageNumber}
+            src={slide.imageSrc}
+            alt={`Brochure page ${slide.pageNumber} — ${slide.title}`}
+            loading="eager"
+            decoding="async"
+          />
+        ))}
       </div>
     </div>
   );

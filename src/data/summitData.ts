@@ -27,9 +27,6 @@ export interface FaqItem {
 export interface BrochureSlide {
   pageNumber: number;
   title: string;
-  subtitle: string;
-  bullets: string[];
-  theme: 'maroon' | 'oxford' | 'cream';
   imageSrc: string;
 }
 
@@ -42,6 +39,9 @@ export const EXTERNAL_LINKS = {
   emailDisplay: 'theglobaldiplomaticsummit10@gmail.com',
   whatsappDisplay: '+91 86029 44347',
 } as const;
+
+export const BROCHURE_PDF_URL =
+  '/assets/aistudio/GLOBAL_DIPLOMATIC_SUMMIT_BROCHURE__1__a07b4893.pdf';
 
 export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Register', href: '#register' },
@@ -150,253 +150,30 @@ export const FAQ_ITEMS: FaqItem[] = [
 
 export const HERO_LOGO_IMAGE =
   EXTRACTED_IMAGES['Global Diplomatic Summit logo'] || '';
-export const BROCHURE_COVER_IMAGE = EXTRACTED_IMAGES['Brochure cover'] || '';
+export const BROCHURE_COVER_IMAGE = '/assets/brochure/page-1.jpg';
 
-function escapeXml(unsafe: string): string {
-  return unsafe
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-export function createBrochureSlideSvgDataUri(
-  pageNumber: number,
-  sectionTag: string,
-  title: string,
-  subtitle: string,
-  bullets: string[],
-  theme: 'maroon' | 'oxford' | 'cream'
-): string {
-  const palettes = {
-    maroon: {
-      bg1: '#681F32',
-      bg2: '#461220',
-      accent: '#C9A24B',
-      text: '#FFFFFF',
-      muted: '#F1DADE',
-      cardBg: 'rgba(255,255,255,0.08)',
-      border: 'rgba(201,162,75,0.45)',
-    },
-    oxford: {
-      bg1: '#0A2540',
-      bg2: '#002147',
-      accent: '#C9A24B',
-      text: '#FFFFFF',
-      muted: '#D5DEE7',
-      cardBg: 'rgba(255,255,255,0.08)',
-      border: 'rgba(201,162,75,0.45)',
-    },
-    cream: {
-      bg1: '#FBF7F2',
-      bg2: '#F4EDE4',
-      accent: '#681F32',
-      text: '#13202C',
-      muted: '#48535C',
-      cardBg: '#FFFFFF',
-      border: '#E2D8CF',
-    },
-  };
-
-  const p = palettes[theme];
-  const bulletRows = bullets
-    .map((b, idx) => {
-      const y = 450 + idx * 78;
-      return `
-        <g transform="translate(140, ${y})">
-          <rect x="0" y="-34" width="1320" height="58" rx="6" fill="${p.cardBg}" stroke="${p.border}" stroke-width="1.5" />
-          <circle cx="34" cy="-5" r="8" fill="${p.accent}" />
-          <text x="62" y="3" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="${p.text}">${escapeXml(b)}</text>
-        </g>
-      `;
-    })
-    .join('');
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
-    <defs>
-      <linearGradient id="bgGrad_${pageNumber}" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="${p.bg1}" />
-        <stop offset="100%" stop-color="${p.bg2}" />
-      </linearGradient>
-    </defs>
-    <rect width="1600" height="900" fill="url(#bgGrad_${pageNumber})" />
-    <rect x="48" y="48" width="1504" height="804" fill="none" stroke="${p.border}" stroke-width="2" />
-    <text x="140" y="135" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" letter-spacing="4" fill="${p.accent}">${escapeXml(sectionTag.toUpperCase())}</text>
-    <text x="1460" y="135" text-anchor="end" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="${p.accent}">GDS • PAGE ${String(pageNumber).padStart(2, '0')} / 12</text>
-    <text x="140" y="235" font-family="Georgia, serif" font-size="64" font-weight="bold" fill="${p.text}">${escapeXml(title)}</text>
-    <text x="140" y="310" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="${p.muted}">${escapeXml(subtitle)}</text>
-    <line x1="140" y1="355" x2="420" y2="355" stroke="${p.accent}" stroke-width="4" />
-    ${bulletRows}
-    <text x="140" y="815" font-family="Georgia, serif" font-size="18" fill="${p.muted}">THE GLOBAL DIPLOMATIC SUMMIT • 100% STUDENT-LED • 100% REMOTE</text>
-  </svg>`;
-
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
+const BROCHURE_PAGE_TITLES: string[] = [
+  "Global Diplomatic Summit Presents 'The Big Debate'",
+  'About Us',
+  'About GDS',
+  'Meet Our Team',
+  "Founder's Message",
+  'Our Vision',
+  'GDS Workshop Series',
+  'About Workshop',
+  'Mock MUN — From Learning to Debating',
+  'Committees and Agenda (UNW, UNHRC, UNGA)',
+  'Perks',
+  'Registration Details',
+];
 
 export function getBrochureSlides(): BrochureSlide[] {
-  const rawSlides: Omit<BrochureSlide, 'imageSrc'>[] = [
-    {
-      pageNumber: 1,
-      title: 'The Global Diplomatic Summit',
-      subtitle: 'Official Delegate Brochure • 100% Student-Led • 100% Remote',
-      bullets: [
-        'Workshop: 14–15 November • MUN Conference: 28–29 November',
-        'Hosted 100% Online via Google Meet',
-      ],
-      theme: 'maroon',
-    },
-    {
-      pageNumber: 2,
-      title: 'Welcome to the Table',
-      subtitle: 'Where young minds meet global affairs and international diplomacy.',
-      bullets: [
-        'Built by students, for students passionate about global leadership.',
-        'Designed specifically to welcome first-time MUN delegates and beginners.',
-        'Interactive workshops, dedicated mentorship, and realistic mock MUN sessions.',
-        'Connect with a vibrant international community from anywhere in the world.',
-      ],
-      theme: 'cream',
-    },
-    {
-      pageNumber: 3,
-      title: 'Why Join GDS?',
-      subtitle: 'Diplomacy, debate, negotiation, and leadership made accessible.',
-      bullets: [
-        'Master public speaking, structured debate, and formal parliamentary procedure.',
-        'Learn how to research complex foreign policy and draft UN resolutions.',
-        'Build confidence in moderated and unmoderated caucusing.',
-        'Earn recognition and certificates while sharpening real-world negotiation skills.',
-      ],
-      theme: 'oxford',
-    },
-    {
-      pageNumber: 4,
-      title: 'Committees Overview',
-      subtitle: 'Three dynamic United Nations councils tailored for impactful debate.',
-      bullets: [
-        'UNHRC — United Nations Human Rights Council',
-        'UNW — United Nations Entity for Gender Equality (UN Women)',
-        'UNGA — United Nations General Assembly',
-        'Committee allocations are first-come, first-served upon registration.',
-      ],
-      theme: 'cream',
-    },
-    {
-      pageNumber: 5,
-      title: 'Committee 01: UNHRC',
-      subtitle: 'United Nations Human Rights Council',
-      bullets: [
-        'Focus: Protecting fundamental human rights and addressing urgent global crises.',
-        'Format: Beginner-friendly double/single delegation parliamentary debate.',
-        'Key Skills: Humanitarian policy analysis, coalition building, and crisis response.',
-        'Platform: Live moderated & unmoderated sessions on Google Meet.',
-      ],
-      theme: 'maroon',
-    },
-    {
-      pageNumber: 6,
-      title: 'Committee 02: UN Women (UNW)',
-      subtitle: 'United Nations Entity for Gender Equality & the Empowerment of Women',
-      bullets: [
-        'Focus: Advancing gender equity, policy reform, and global empowerment.',
-        'Format: Collaborative diplomacy with guided procedural support for newcomers.',
-        'Key Skills: Policy drafting, consensus negotiation, and impactful speeches.',
-        'Platform: Live interactive sessions on Google Meet.',
-      ],
-      theme: 'oxford',
-    },
-    {
-      pageNumber: 7,
-      title: 'Committee 03: UNGA',
-      subtitle: 'United Nations General Assembly',
-      bullets: [
-        'Focus: Main deliberative policymaking organ addressing multilateral challenges.',
-        'Format: Classic General Assembly rules of procedure with mentor guidance.',
-        'Key Skills: Multilateral diplomacy, resolution writing, and voting procedure.',
-        'Platform: Live interactive sessions on Google Meet.',
-      ],
-      theme: 'cream',
-    },
-    {
-      pageNumber: 8,
-      title: 'Workshop: Diplomacy 101',
-      subtitle: '14–15 November • Two days. One starting point.',
-      bullets: [
-        'Day 1 (Free): Introduction to MUN, rules of procedure, and country research.',
-        'Day 2: Opening speeches, caucusing strategy, negotiation & resolution writing.',
-        'Includes hands-on Mock MUN practice before the main conference.',
-        'Day 1 is 100% Free • ₹99 unlocks remaining workshop & Mock MUN sessions.',
-      ],
-      theme: 'maroon',
-    },
-    {
-      pageNumber: 9,
-      title: 'Key Dates & Roadmap',
-      subtitle: 'Your step-by-step journey at The Global Diplomatic Summit.',
-      bullets: [
-        'Step 1: Register online and select your preferred committee (UNHRC / UNW / UNGA).',
-        'Step 2: 14–15 November — Join the two-day Diplomacy 101 Workshop on Google Meet.',
-        'Step 3: Participate in guided Mock MUN prep and receive country allocations.',
-        'Step 4: 28–29 November — Take your seat at the GDS MUN Conference!',
-      ],
-      theme: 'oxford',
-    },
-    {
-      pageNumber: 10,
-      title: 'The Secretariat Leadership',
-      subtitle: 'Meet the student team orchestrating The Global Diplomatic Summit.',
-      bullets: [
-        'Founder: Anupriya • Co-Founder: Sana',
-        'Secretary-General: Angel',
-        'Deputy Secretaries-General: Tanishka & Hadika',
-        'Under-Secretaries-General: Gurnoor, Vibhooti & Bhavya',
-      ],
-      theme: 'cream',
-    },
-    {
-      pageNumber: 11,
-      title: 'Frequently Asked Questions',
-      subtitle: 'Everything delegates need to know before registering.',
-      bullets: [
-        'Beginners Welcome: Specifically crafted for first-time delegates with full support.',
-        '100% Online: All workshops, mock MUNs, and committees take place on Google Meet.',
-        'Accessible Pricing: Day 1 of the workshop is free; ₹99 for remaining days.',
-        'Support Channels: Reach us anytime via WhatsApp, Discord, or Email.',
-      ],
-      theme: 'maroon',
-    },
-    {
-      pageNumber: 12,
-      title: 'Your Seat at the Table Awaits',
-      subtitle: 'Contact & Registration Details',
-      bullets: [
-        'Email: theglobaldiplomaticsummit10@gmail.com',
-        'WhatsApp: +91 86029 44347',
-        'Community: Join our official Discord server for delegate updates',
-        'Register Today: Click "Register Now" on the summit homepage!',
-      ],
-      theme: 'oxford',
-    },
-  ];
-
-  return rawSlides.map((slide) => {
-    if (slide.pageNumber === 1 && BROCHURE_COVER_IMAGE) {
-      return {
-        ...slide,
-        imageSrc: BROCHURE_COVER_IMAGE,
-      };
-    }
+  return BROCHURE_PAGE_TITLES.map((title, idx) => {
+    const pageNumber = idx + 1;
     return {
-      ...slide,
-      imageSrc: createBrochureSlideSvgDataUri(
-        slide.pageNumber,
-        `GDS Brochure • Section ${slide.pageNumber}`,
-        slide.title,
-        slide.subtitle,
-        slide.bullets,
-        slide.theme
-      ),
+      pageNumber,
+      title,
+      imageSrc: `/assets/brochure/page-${pageNumber}.jpg`,
     };
   });
 }
