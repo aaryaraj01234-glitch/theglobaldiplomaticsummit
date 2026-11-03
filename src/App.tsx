@@ -93,7 +93,7 @@ export default function App() {
               </p>
               <div className="price">Day 1 free</div>
               <p className="workshop-fee-note">₹99 for the remaining days</p>
-              <a href="#register">Join the Workshop →</a>
+              <a href="#contact">Join the Workshop →</a>
             </article>
 
             <a
@@ -224,8 +224,6 @@ export default function App() {
           100% Student-Led • 100% Remote
         </div>
         <div className="socials">
-          <a href="#home">Facebook</a>
-          <a href="#home">Twitter</a>
           <a
             href="https://www.instagram.com/_.thegdsmun._?psln=MXVieGg0MndhcHExMA=="
             target="_blank"
