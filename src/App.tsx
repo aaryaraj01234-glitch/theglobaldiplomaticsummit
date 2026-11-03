@@ -226,7 +226,13 @@ export default function App() {
         <div className="socials">
           <a href="#home">Facebook</a>
           <a href="#home">Twitter</a>
-          <a href="#home">Instagram</a>
+          <a
+            href="https://www.instagram.com/_.thegdsmun._?psln=MXVieGg0MndhcHExMA=="
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
           <a href="#home">LinkedIn</a>
         </div>
         <div>© 2026 GDS. All rights reserved.</div>
