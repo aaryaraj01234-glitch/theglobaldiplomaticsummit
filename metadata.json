@@ -1,0 +1,6 @@
+{
+  "name": "The Global Diplomatic Summit",
+  "description": "Where young minds meet global affairs — a 100% student-led, remote platform for diplomacy, debate, negotiation, and Model United Nations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
