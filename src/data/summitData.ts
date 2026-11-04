@@ -33,6 +33,8 @@ export interface BrochureSlide {
 export const EXTERNAL_LINKS = {
   whatsapp: 'https://wa.me/918602944347',
   discord: 'https://discord.gg/GjApfSubU',
+  instagram:
+    'https://www.instagram.com/_.thegdsmun._?psln=MXVieGg0MndhcHExMA==',
   registrationForm:
     'https://docs.google.com/forms/d/e/1FAIpQLSeDRbURVaYjyNpqAqTvNPOATlR7P6BUPajEhhPNPDhGSl-NqQ/viewform?usp=publish-editor',
   email: 'mailto:theglobaldiplomaticsummit10@gmail.com',
