@@ -35,6 +35,7 @@ export const EXTERNAL_LINKS = {
   discord: 'https://discord.gg/GjApfSubU',
   instagram:
     'https://www.instagram.com/_.thegdsmun._?psln=MXVieGg0MndhcHExMA==',
+  linkedin: 'https://www.linkedin.com',
   registrationForm:
     'https://docs.google.com/forms/d/e/1FAIpQLSeDRbURVaYjyNpqAqTvNPOATlR7P6BUPajEhhPNPDhGSl-NqQ/viewform?usp=publish-editor',
   email: 'mailto:theglobaldiplomaticsummit10@gmail.com',
