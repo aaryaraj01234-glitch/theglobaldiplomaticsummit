@@ -239,3 +239,12 @@ section {
 .fc-li {
   background: #0a66c2;
 }
+
+/* Portrait page layout for the 17-page Delegate Handbook PDF */
+.bro-pages.bro-pages-portrait {
+  max-width: 820px;
+}
+.bro-pages.bro-pages-portrait img {
+  aspect-ratio: auto;
+  height: auto;
+}

@@ -1,5 +1,8 @@
 import { useState, type MouseEvent } from 'react';
-import { BrochureViewer } from './components/BrochureViewer';
+import {
+  BrochureViewer,
+  type DocumentType,
+} from './components/BrochureViewer';
 import { FloatingContact } from './components/FloatingContact';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
@@ -30,11 +33,16 @@ function getRotationClass(rotation: string): string {
 }
 
 export default function App() {
-  const [isBrochureOpen, setIsBrochureOpen] = useState(false);
+  const [activeDocument, setActiveDocument] = useState<DocumentType>(null);
 
   const handleOpenBrochure = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    setIsBrochureOpen(true);
+    setActiveDocument('brochure');
+  };
+
+  const handleOpenHandbook = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setActiveDocument('handbook');
   };
 
   return (
@@ -84,7 +92,7 @@ export default function App() {
           </p>
           <div className="cards duo">
             <article className="card rot-n1">
-              <div className="num">WORKSHOP • 14–15 NOVEMBER</div>
+              <div className="num">WORKSHOP • 21–22 NOVEMBER</div>
               <h3>Diplomacy 101</h3>
               <p>
                 An introduction to MUN, diplomacy, research, speeches, procedure
@@ -209,7 +217,11 @@ export default function App() {
               </a>
             </div>
             <div className="contact-item">
-              <a href="#brochure" onClick={handleOpenBrochure}>
+              <a
+                id="openHandbook"
+                href="#handbook"
+                onClick={handleOpenHandbook}
+              >
                 📄 Delegate Handbook
               </a>
             </div>
@@ -237,8 +249,8 @@ export default function App() {
       </footer>
 
       <BrochureViewer
-        isOpen={isBrochureOpen}
-        onClose={() => setIsBrochureOpen(false)}
+        activeDocument={activeDocument}
+        onClose={() => setActiveDocument(null)}
       />
     </>
   );

@@ -46,6 +46,9 @@ export const EXTERNAL_LINKS = {
 export const BROCHURE_PDF_URL =
   '/assets/aistudio/GLOBAL_DIPLOMATIC_SUMMIT_BROCHURE__1__a07b4893.pdf';
 
+export const HANDBOOK_PDF_URL =
+  '/assets/aistudio/GDS_2026_Delegate_Gift_Kit_66708989.pdf';
+
 export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Register', href: '#register' },
   { label: 'About', href: '#about' },
@@ -56,8 +59,8 @@ export const NAV_LINKS: NavLinkItem[] = [
 ];
 
 export const HERO_PILLS: string[] = [
-  'Workshop • 14–15 Nov',
-  'MUN • 28–29 Nov',
+  'Workshop • 21–22 Nov',
+  'MUN • 5–6 Dec',
   'Global • Online',
 ];
 
@@ -142,7 +145,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'When does everything happen?',
     answer:
-      'The workshop takes place on 14–15 November and the MUN conference on 28–29 November.',
+      'The workshop takes place on 21–22 November and the MUN conference on 5–6 December.',
   },
   {
     question: 'How do I register?',
@@ -170,6 +173,26 @@ const BROCHURE_PAGE_TITLES: string[] = [
   'Registration Details',
 ];
 
+const HANDBOOK_PAGE_TITLES: string[] = [
+  'GDS 2026 Delegate Gift Kit — Cover',
+  'A Thank-You Note & Part 1: Model UN Basics',
+  'How a Typical Committee Session Flows & Types of MUN Committees',
+  'Part 2: The UN and the Most Used MUN Committees',
+  'MUN Committees Reference Table',
+  'Part 3: The Position Paper',
+  'Where to Find Facts & Part 4: Speeches, Questions and Negotiation',
+  'Negotiation, Lobbying & Diplomatic Language',
+  'Part 5: Working Papers and Draft Resolutions',
+  'Operative Words, Order of Clauses & Example Draft Resolution',
+  'Resolution Checklist & Part 6: Rules of Procedure Cheat-Sheet',
+  'Motions, Points, Voting Basics & Traditions',
+  'Part 7: Research Guide and Official Sources',
+  'Government Sources, Podcasts, Videos & More MUN Skills',
+  'Part 8: Blocs, Crisis Committees and Online MUNs',
+  'Part 9: Glossary',
+  'Part 10: Checklists and What to Do Next',
+];
+
 export function getBrochureSlides(): BrochureSlide[] {
   return BROCHURE_PAGE_TITLES.map((title, idx) => {
     const pageNumber = idx + 1;
@@ -177,6 +200,17 @@ export function getBrochureSlides(): BrochureSlide[] {
       pageNumber,
       title,
       imageSrc: `/assets/brochure/page-${pageNumber}.jpg`,
+    };
+  });
+}
+
+export function getHandbookSlides(): BrochureSlide[] {
+  return HANDBOOK_PAGE_TITLES.map((title, idx) => {
+    const pageNumber = idx + 1;
+    return {
+      pageNumber,
+      title,
+      imageSrc: `/assets/handbook/page-${pageNumber}.jpg`,
     };
   });
 }
