@@ -92,7 +92,7 @@ export default function App() {
           </p>
           <div className="cards duo">
             <article className="card rot-n1">
-              <div className="num">WORKSHOP • 21–22 NOVEMBER</div>
+              <div className="num">WORKSHOP • 5–6 DECEMBER</div>
               <h3>Diplomacy 101</h3>
               <p>
                 An introduction to MUN, diplomacy, research, speeches, procedure

@@ -24,8 +24,8 @@ describe('The Global Diplomatic Summit Data & Logic', () => {
   it('contains exact committees and hero pills', () => {
     assert.deepEqual(COMMITTEES, ['UNHRC', 'UNW', 'UNGA']);
     assert.deepEqual(HERO_PILLS, [
-      'Workshop • 21–22 Nov',
-      'MUN • 5–6 Dec',
+      'Workshop • 5–6 Dec',
+      'MUN • 20–21 Dec',
       'Global • Online',
     ]);
   });
