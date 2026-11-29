@@ -60,7 +60,7 @@ export const NAV_LINKS: NavLinkItem[] = [
 
 export const HERO_PILLS: string[] = [
   'Workshop • 5–6 Dec',
-  'MUN • 20–21 Dec',
+  'MUN • 19–20 Dec',
   'Global • Online',
 ];
 
@@ -145,7 +145,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'When does everything happen?',
     answer:
-      'The workshop takes place on 5–6 December and the MUN conference on 20–21 December.',
+      'The workshop takes place on 5–6 December and the MUN conference on 19–20 December.',
   },
   {
     question: 'How do I register?',
