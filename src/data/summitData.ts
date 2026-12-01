@@ -44,7 +44,7 @@ export const EXTERNAL_LINKS = {
 } as const;
 
 export const BROCHURE_PDF_URL =
-  '/assets/aistudio/GLOBAL_DIPLOMATIC_SUMMIT_BROCHURE__1__a07b4893.pdf';
+  '/assets/aistudio/GLOBAL_DIPLOMATIC_SUMMIT__4__9ea74af5.pdf';
 
 export const HANDBOOK_PDF_URL =
   '/assets/aistudio/GDS_2026_Delegate_Gift_Kit_66708989.pdf';
